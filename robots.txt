@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://viate90-ux.github.io/viate-tools/sitemap.xml

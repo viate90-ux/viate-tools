@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 해외주식 양도소득세 계산기 | 손익통산·250만 원 공제</title>
+<meta name="description" content="2026년 해외주식 양도소득세를 종목별 손익통산으로 계산합니다. 기본공제 250만 원, 세율 22%, 매수·매도 환율을 반영하고 세금이 0원이 되는 손실 금액도 보여줍니다.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2026 해외주식 양도소득세 손익통산 계산기">
+<meta property="og:description" content="종목별 손익을 넣으면 예상 세금과 추가 손실 확정 효과를 바로 계산합니다.">
+<link rel="canonical" href="https://viate90-ux.github.io/viate-tools/overseas-stock-tax-2026.html">
+<meta property="og:url" content="https://viate90-ux.github.io/viate-tools/overseas-stock-tax-2026.html">
+<meta property="og:site_name" content="비아테 무료 계산기 &amp; 도구">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"12월 31일에 미국 주식을 팔면 2026년 손익에 들어가나요?","acceptedAnswer":{"@type":"Answer","text":"들어가지 않습니다. 체결일이 아니라 결제일이 기준이고, 미국 주식은 체결 다음 영업일에 결제되므로 2027년 손익이 됩니다."}},
+{"@type":"Question","name":"기본공제 250만 원은 종목마다 받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 한 사람당 1년에 한 번이며, 모든 증권사의 과세 대상 국내·해외 주식 손익을 합쳐 적용합니다."}},
+{"@type":"Question","name":"올해 손실을 내년으로 넘길 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"넘길 수 없습니다. 같은 해에 결제된 이익과만 통산됩니다."}},
+{"@type":"Question","name":"2026년 양도소득세는 언제 신고하나요?","acceptedAnswer":{"@type":"Answer","text":"2027년 5월 1일부터 5월 31일까지 확정신고하고 납부합니다."}}
+]}
+</script>
+<style>
+:root{--bg:#f4f6f5;--card:#fff;--ink:#17231f;--sub:#56645f;--line:#d5ddda;--acc:#0b6b50;--on:#fff;--soft:#e4f1ec;--warn:#fff3d9;--warnink:#694600;--loss:#1d5fbf;--gain:#c0352b}
+@media(prefers-color-scheme:dark){:root{--bg:#101614;--card:#19211e;--ink:#e8efec;--sub:#a2b0ab;--line:#34403b;--acc:#5fd0aa;--on:#08201a;--soft:#1c332b;--warn:#372c13;--warnink:#f6d58e;--loss:#8ab8ff;--gain:#ff9a90}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:760px;margin:auto;padding:24px 16px 48px}
+h1{font-size:1.6rem;line-height:1.3;margin:0 0 8px}
+h2{font-size:1.15rem;margin:0 0 12px}
+p{margin:0 0 10px}
+.sub{color:var(--sub);font-size:.92rem}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:16px}
+#deadline{background:var(--warn);color:var(--warnink);border-color:transparent}
+#deadline ul{margin:0;padding-left:1.2em}
+.row{border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 12px}
+.head{display:flex;gap:8px;align-items:end}
+.head label{flex:1;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+label{display:block;font-size:.85rem;color:var(--sub)}
+input,select{display:block;width:100%;min-height:44px;margin-top:3px;padding:8px 10px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+input{font-variant-numeric:tabular-nums}
+input[aria-invalid=true]{border-color:var(--gain)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+button{min-height:44px;padding:8px 16px;font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.main{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.pl{margin:10px 0 0;font-weight:600;font-variant-numeric:tabular-nums}
+.gain{color:var(--gain)}.loss{color:var(--loss)}
+.big{font-size:2.1rem;font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums;margin:0 0 10px}
+dl{margin:0 0 14px}
+dl div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line)}
+dt{color:var(--sub)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.sim{background:var(--soft)}
+#simMsg{font-weight:600}
+details{border-top:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0}
+footer{margin-top:20px}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
+@media print{:root{--bg:#fff;--card:#fff;--ink:#000;--sub:#333;--line:#bbb;--soft:#fff;--warn:#fff;--warnink:#000}.btns,.del,#faq{display:none}section,.row{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<h1>2026 해외주식 양도소득세 계산기</h1>
+<p class="sub">종목별 손익을 합쳐 예상 세금을 계산합니다. 입력값은 이 브라우저에만 저장됩니다.</p>
+
+<!-- 광고 슬롯: 상단
+<div class="ad" aria-label="광고">AdSense 코드</div>
+-->
+
+<section id="deadline" aria-live="polite"></section>
+
+<section>
+<h2>종목별 실현 손익</h2>
+<p class="sub">2026년에 <strong>결제된</strong> 매도만 넣으세요. 팔지 않은 종목의 평가손익은 제외합니다.</p>
+<div id="rows"></div>
+<div class="btns"><button class="main" id="add" type="button">종목 추가</button><button id="reset" type="button">모두 지우기</button></div>
+</section>
+
+<section>
+<h2>예상 세금</h2>
+<p class="big" id="tax" aria-live="polite">0원</p>
+<dl>
+<div><dt>이익 합계</dt><dd id="gain"></dd></div>
+<div><dt>손실 합계</dt><dd id="loss"></dd></div>
+<div><dt>손익통산 결과</dt><dd id="net"></dd></div>
+<div><dt>기본공제</dt><dd id="ded"></dd></div>
+<div><dt>과세표준</dt><dd id="base"></dd></div>
+<div><dt>양도소득세 20%</dt><dd id="nat"></dd></div>
+<div><dt>지방소득세 2%</dt><dd id="loc"></dd></div>
+</dl>
+<p id="skip" class="gain" hidden></p>
+<div class="btns"><button class="main" id="copy" type="button">결과 복사</button><button id="print" type="button">인쇄</button></div>
+<p id="copied" class="sub" role="status"></p>
+</section>
+
+<section class="sim">
+<h2>손실을 더 확정하면?</h2>
+<p id="simMsg"></p>
+<label for="extra">추가로 확정할 손실 (원)<input id="extra" inputmode="decimal" autocomplete="off" placeholder="예: 1,000,000"></label>
+<p class="pl" id="simOut" aria-live="polite"></p>
+<p class="sub">매도를 권하는 내용이 아닙니다. 다시 살 경우 수수료와 환전 비용이 들고 그사이 가격이 변할 수 있습니다. 재매수하면 취득가가 낮아져 나중에 낼 세금이 늘 수도 있습니다.</p>
+</section>
+
+<!-- 광고 슬롯: 하단
+<div class="ad" aria-label="광고">AdSense 코드</div>
+-->
+
+<section id="faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>12월 31일에 미국 주식을 팔면 2026년 손익에 들어가나요?</summary><p>들어가지 않습니다. 체결일이 아니라 결제일이 기준이고, 미국 주식은 체결 다음 영업일에 결제되므로 2027년 손익이 됩니다.</p></details>
+<details><summary>기본공제 250만 원은 종목마다 받을 수 있나요?</summary><p>아닙니다. 한 사람당 1년에 한 번이며, 모든 증권사의 과세 대상 국내·해외 주식 손익을 합쳐 적용합니다.</p></details>
+<details><summary>올해 손실을 내년으로 넘길 수 있나요?</summary><p>넘길 수 없습니다. 같은 해에 결제된 이익과만 통산됩니다.</p></details>
+<details><summary>2026년 양도소득세는 언제 신고하나요?</summary><p>2027년 5월 1일부터 5월 31일까지 확정신고하고 납부합니다.</p></details>
+</section>
+
+<footer class="sub">
+<p><strong>참고용 계산이며 실제 신고는 증권사 자료와 세무서 기준을 따릅니다.</strong> 증권사의 취득가 산정 방식(선입선출·이동평균)과 환율에 따라 결과가 달라질 수 있습니다. 국내시장 복귀계좌(RIA) 등 별도 특례는 반영하지 않습니다.</p>
+</footer>
+</main>
+
+<script>
+(function(){
+'use strict';
+var DEDUCTION=2500000, KEY='ostax2026';
+var $=function(id){return document.getElementById(id)};
+var won=function(n){return (Math.round(n)||0).toLocaleString('ko-KR')+'원'};
+var signed=function(n){return (n>0?'+':'')+won(n)};
+function num(s){ // 빈칸은 null, 잘못된 값은 NaN
+  s=String(s==null?'':s).replace(/[,\s]/g,'');
+  if(s==='')return null;
+  return /^(\d+\.?\d*|\.\d+)$/.test(s)?Number(s):NaN;
+}
+// 10원 미만 절사
+function calcTax(net){
+  var base=Math.max(0,net-DEDUCTION);
+  var nat=Math.floor(base*20/100/10)*10, loc=Math.floor(nat/10/10)*10;
+  return {base:base,nat:nat,loc:loc,total:nat+loc};
+}
+function rowPL(r){ // 숫자, 'empty', 'bad'
+  var fee=num(r.fee);
+  if(r.cur==='KRW'){
+    var a=num(r.amt);
+    if(a===null&&fee===null)return 'empty';
+    if(a===null||isNaN(a)||(fee!==null&&isNaN(fee)))return 'bad';
+    return Math.round((r.sign==='loss'?-a:a)-(fee||0));
+  }
+  var v=[num(r.buy),num(r.buyFx),num(r.sell),num(r.sellFx)];
+  if(v.every(function(x){return x===null})&&fee===null)return 'empty';
+  if(v.some(function(x){return x===null||isNaN(x)})||v[1]<=0||v[3]<=0||(fee!==null&&isNaN(fee)))return 'bad';
+  return Math.round(v[2]*v[3]-v[0]*v[1]-(fee||0)*v[3]);
+}
+function blank(){return {name:'',cur:'USD',sign:'gain',amt:'',buy:'',buyFx:'',sell:'',sellFx:'',fee:''}}
+var rows=[blank()], extra='';
+try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.rows)&&s.rows.length){rows=s.rows.map(function(r){return Object.assign(blank(),r)});extra=s.extra||''}}catch(e){}
+
+function field(r,key,text,opts){
+  var l=document.createElement('label'),el;
+  l.textContent=text;
+  if(opts){el=document.createElement('select');opts.forEach(function(o){el.add(new Option(o[1],o[0]))})}
+  else{el=document.createElement('input');el.autocomplete='off';if(key!=='name')el.inputMode='decimal'}
+  el.value=r[key];
+  el.addEventListener(opts?'change':'input',function(){
+    r[key]=el.value;
+    if(key==='cur'){r.fee='';draw()}
+    update();
+  });
+  if(!opts&&key!=='name')el.addEventListener('blur',function(){
+    var n=num(el.value);
+    if(n!==null&&!isNaN(n)){el.value=r[key]=n.toLocaleString('en-US',{maximumFractionDigits:6})}
+  });
+  if(!opts&&key!=='name')el.dataset.num=1;
+  l.appendChild(el);return l;
+}
+function draw(){
+  var box=$('rows');box.textContent='';
+  rows.forEach(function(r,i){
+    var d=document.createElement('div');d.className='row';
+    var h=document.createElement('div');h.className='head';
+    h.appendChild(field(r,'name','종목명 (선택)'));
+    h.appendChild(field(r,'cur','입력 방식',[['USD','달러 + 환율'],['KRW','원화 손익']]));
+    var g=document.createElement('div');g.className='grid';
+    if(r.cur==='KRW'){
+      g.appendChild(field(r,'sign','구분',[['gain','이익'],['loss','손실']]));
+      g.appendChild(field(r,'amt','실현 손익 (원)'));
+      g.appendChild(field(r,'fee','수수료·제세금 (원, 미반영분만)'));
+    }else{
+      g.appendChild(field(r,'buy','매수 총액 (달러)'));
+      g.appendChild(field(r,'buyFx','매수 결제일 환율'));
+      g.appendChild(field(r,'sell','매도 총액 (달러)'));
+      g.appendChild(field(r,'sellFx','매도 결제일 환율'));
+      g.appendChild(field(r,'fee','수수료·제세금 (달러)'));
+    }
+    var b=document.createElement('button');b.type='button';b.className='del';b.textContent='삭제';b.style.alignSelf='end';
+    b.setAttribute('aria-label',(i+1)+'번째 종목 삭제');
+    b.onclick=function(){rows.splice(i,1);if(!rows.length)rows.push(blank());draw();update()};
+    g.appendChild(b);
+    var p=document.createElement('p');p.className='pl';
+    d.append(h,g,p);box.appendChild(d);
+  });
+}
+function compute(){
+  var o={gain:0,loss:0,bad:0,items:[]};
+  rows.forEach(function(r,i){
+    var v=rowPL(r);
+    if(v==='bad')o.bad++;
+    if(typeof v==='number'){if(v>=0)o.gain+=v;else o.loss+=v;o.items.push([r.name||'종목 '+(i+1),v])}
+  });
+  o.net=o.gain+o.loss;o.tax=calcTax(o.net);return o;
+}
+function update(){
+  var o=compute(),t=o.tax;
+  document.querySelectorAll('#rows .row').forEach(function(d,i){
+    var v=rowPL(rows[i]),p=d.querySelector('.pl');
+    d.querySelectorAll('[data-num]').forEach(function(e){e.setAttribute('aria-invalid',String(Number.isNaN(num(e.value))))});
+    p.className='pl '+(typeof v==='number'&&v?(v>0?'gain':'loss'):'');
+    p.textContent=v==='empty'?'':v==='bad'?'빈칸이나 잘못된 숫자가 있어 계산에서 뺐습니다.':'손익 '+signed(v);
+  });
+  $('tax').textContent=won(t.total);
+  $('gain').textContent=won(o.gain);$('loss').textContent=won(o.loss);$('net').textContent=won(o.net);
+  $('ded').textContent=won(-Math.min(DEDUCTION,Math.max(0,o.net)));
+  $('base').textContent=won(t.base);$('nat').textContent=won(t.nat);$('loc').textContent=won(t.loc);
+  $('skip').hidden=!o.bad;$('skip').textContent='입력이 덜 된 종목 '+o.bad+'개는 결과에 포함되지 않았습니다.';
+  $('simMsg').textContent=t.base>0?'손실 '+won(t.base)+'을 더 확정하면 예상 세금이 0원이 됩니다.'
+    :'예상 세금이 이미 0원입니다. 기본공제 한도까지 이익 '+won(DEDUCTION-o.net)+'이 남아 있습니다.';
+  var x=num(extra),out='';
+  if(x!==null){
+    if(isNaN(x))out='숫자만 입력하세요.';
+    else{var a=calcTax(o.net-x).total;out='예상 세금 '+won(t.total)+' → '+won(a)+' ('+won(t.total-a)+' 감소)'}
+  }
+  $('simOut').textContent=out;
+  try{localStorage.setItem(KEY,JSON.stringify({rows:rows,extra:extra}))}catch(e){}
+}
+function summary(){
+  var o=compute(),t=o.tax;
+  return ['[2026 해외주식 양도소득세 예상]'].concat(o.items.map(function(i){return '- '+i[0]+': '+signed(i[1])}),
+   ['손익통산: '+won(o.net),'과세표준: '+won(t.base),'예상 세금: '+won(t.total)+' (지방소득세 포함)'],
+   o.bad?['* 입력이 덜 된 종목 '+o.bad+'개 제외']:[],['* 참고용 계산이며 실제 신고는 증권사 자료와 세무서 기준을 따릅니다.']).join('\n');
+}
+function deadline(now){
+  // 한국시간 2026-12-30 09:00 이후에는 신고 안내로 바뀜
+  var before=now<Date.parse('2026-12-30T09:00:00+09:00');
+  $('deadline').innerHTML=before?
+   '<h2>미국 주식 연말 매도 마감</h2><ul><li><strong>미국 현지 12월 29일(화) 정규장까지</strong> 체결하는 것이 안전합니다. 한국시간으로 30일 새벽 6시에 끝납니다.</li><li>기준은 체결일이 아니라 결제일입니다. 미국 주식은 체결 다음 영업일(T+1)에 결제됩니다.</li><li>현지 30일 체결분은 증권사 처리에 따라 2027년으로 넘어갈 수 있습니다. 정확한 마감 시각은 증권사 공지를 확인하세요.</li></ul>'
+   :'<h2>신고 기간 안내</h2><ul><li>2026년에 결제된 매도는 <strong>2027년 5월 1일~31일</strong>에 확정신고합니다.</li><li>기준은 체결일이 아니라 결제일입니다. 연말 거래의 귀속 연도는 증권사 양도소득 자료로 확인하세요.</li></ul>';
+}
+$('add').onclick=function(){rows.push(blank());draw();update();$('rows').lastElementChild.querySelector('input').focus()};
+$('reset').onclick=function(){if(confirm('입력한 내용을 모두 지울까요?')){rows=[blank()];extra='';$('extra').value='';draw();update()}};
+$('print').onclick=function(){window.print()};
+$('copy').onclick=function(){
+  var text=summary(),done=function(ok){$('copied').textContent=ok?'결과를 복사했습니다.':'복사하지 못했습니다. 화면을 길게 눌러 복사하세요.'};
+  var old=function(){var a=document.createElement('textarea');a.value=text;document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();done(ok)};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(function(){done(true)},old);else old();
+};
+$('extra').value=extra;
+$('extra').oninput=function(){extra=this.value;update()};
+deadline(Date.now());draw();update();
+})();
+</script>
+</body>
+</html>
